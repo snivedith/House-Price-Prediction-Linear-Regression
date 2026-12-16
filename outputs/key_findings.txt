@@ -1,0 +1,103 @@
+
+HOUSE PRICE PREDICTION - FINDINGS
+=================================
+
+Dataset
+-------
+Total records: 545
+Input features: 12
+Training records: 436
+Testing records: 109
+
+Model Evaluation
+----------------
+                     Model          MAE          MSE         RMSE      R2
+                  Baseline 1748624.6069 5.145177e+12 2268298.2282 -0.0179
+  Simple Linear Regression 1474748.1338 3.675287e+12 1917103.7021  0.2729
+Multiple Linear Regression  970043.4039 1.754319e+12 1324506.9601  0.6529
+
+Best model by test R2: Multiple Linear Regression
+
+Simple Regression
+-----------------
+Intercept: 2512254.26
+Area coefficient: 425.73
+Test R2: 0.2729
+
+Interpretation:
+An increase of one area unit is associated with
+an estimated price change of
+425.73 price units.
+
+Multiple Regression
+-------------------
+Intercept: 260032.36
+Test R2: 0.6529
+Area coefficient: 235.97
+
+Interpretation:
+Holding other included features constant,
+one additional area unit is associated with
+an estimated price change of
+235.97 price units.
+
+Categorical coefficients represent estimated
+differences relative to their reference categories.
+
+Reference Categories
+--------------------
+         Feature ReferenceCategory
+        mainroad                no
+       guestroom                no
+        basement                no
+ hotwaterheating                no
+ airconditioning                no
+        prefarea                no
+furnishingstatus         furnished
+
+Regression Coefficients
+-----------------------
+                        Feature  Coefficient  AbsoluteCoefficient
+                      bathrooms   1094444.79           1094444.79
+            airconditioning_yes    791426.74            791426.74
+            hotwaterheating_yes    684649.89            684649.89
+                   prefarea_yes    629890.57            629890.57
+   furnishingstatus_unfurnished   -413645.06            413645.06
+                        stories    407476.59            407476.59
+                   basement_yes    390251.18            390251.18
+                   mainroad_yes    367919.95            367919.95
+                  guestroom_yes    231610.04            231610.04
+                        parking    224841.91            224841.91
+furnishingstatus_semi-furnished   -126881.82            126881.82
+                       bedrooms     76778.70             76778.70
+                           area       235.97               235.97
+
+Residual Analysis
+-----------------
+Mean test residual: 146055.36
+Residual standard deviation: 1316429.46
+
+Evaluation Metrics
+------------------
+MAE: Average absolute prediction error.
+MSE: Average squared prediction error.
+RMSE: Square root of mean squared error.
+R2: Performance relative to predicting the
+mean of the observed target values.
+
+Limitations
+-----------
+1. Linear regression assumes an approximately
+   linear conditional relationship.
+2. Outliers may influence model coefficients.
+3. Correlated features can affect coefficient
+   stability and interpretation.
+4. Coefficients represent associations,
+   not necessarily causal effects.
+5. Raw coefficient magnitudes are not directly
+   comparable across different feature units.
+6. Results are based on one train-test split.
+7. Predictions outside the observed feature
+   ranges may be unreliable.
+8. Currency and area units are not independently
+   verified from the CSV file.
